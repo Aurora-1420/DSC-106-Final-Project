@@ -72,8 +72,9 @@
 
   // peak snow per water year, from the same CSV as the line chart
   d3.csv("data/sierra_snow_timeseries.csv").then(rows => {
-    peakSnow = d3.rollup(rows.filter(d => d.pct_snow !== "" && d.pct_snow !== "nan"),
-      v => d3.max(v, d => +d.pct_snow), d => +d.water_year);
+        peakSnow = d3.rollup(rows.filter(d => d.pct_snow !== "" && d.pct_snow !== "nan"),
+      v => { const apr = v.find(d => d.date.slice(5) === "04-01"); return apr ? +apr.pct_snow : null; },
+      d => +d.water_year);
     show();
   }).catch(() => show());
 
