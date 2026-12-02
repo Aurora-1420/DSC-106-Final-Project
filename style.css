@@ -94,3 +94,40 @@ button.ghost {
 }
 
 footer { text-align: center; padding: 32px 24px; font-size: 0.85rem; color: var(--ink-2); }
+
+/* downstream: image comparison slider */
+.compare-controls { justify-content: flex-start; }
+.compare-controls label { font-size: 0.85rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.compare-controls select {
+  font: inherit; font-size: 0.85rem; padding: 4px 8px; border-radius: 6px;
+  border: 1px solid var(--other); background: var(--surface); color: var(--ink);
+}
+.compare {
+  position: relative; width: 100%; max-width: 640px; aspect-ratio: 1 / 1; margin: 8px auto 0;
+  border-radius: 8px; overflow: hidden; background: #1e2a24; cursor: ew-resize; touch-action: none;
+  user-select: none;
+}
+.compare:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare-right { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+.compare-handle {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff;
+  transform: translateX(-1px); box-shadow: 0 0 6px rgba(0,0,0,0.4); pointer-events: none;
+}
+.compare-handle span {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink);
+  display: grid; place-items: center; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.compare-label {
+  position: absolute; top: 12px; max-width: 45%; padding: 6px 10px; border-radius: 6px;
+  background: rgba(11,11,11,0.65); color: #fff; font-size: 0.8rem; line-height: 1.35; pointer-events: none;
+}
+.compare-label b { display: block; font-size: 0.95rem; }
+.compare-label span { opacity: 0.9; }
+.compare-label.left { left: 12px; }
+.compare-label.right { right: 12px; text-align: right; }
+.compare.missing { cursor: default; background: var(--surface); border: 2px dashed var(--other); }
+.compare.missing img, .compare.missing .compare-handle, .compare.missing .compare-label { display: none; }
+.compare-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; }
+.compare-msg[hidden] { display: none; }

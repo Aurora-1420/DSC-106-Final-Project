@@ -45,10 +45,30 @@
     </section>
 
     <!-- 3. PLANNED SECTIONS -->
-    <section id="downstream" class="planned">
-      <h2>Downstream: where the snow goes <span class="tag">coming soon</span></h2>
-      <p>Before-and-after satellite views of Lake Oroville and a spring vegetation (NDVI) comparison, showing how a
-        dry or wet winter in the mountains carries down to reservoirs and hillsides.</p>
+    <section id="downstream">
+      <h2>Downstream: where the snow goes</h2>
+      <p>Snow doesn't stay in the mountains. As it melts each spring, it runs into rivers and fills reservoirs like
+        Lake Oroville, California's second-largest. When the snowpack is small, the lake shrinks; when it's huge, the
+        lake fills back up. <strong>Pick two dates and drag the slider to compare the lake from space.</strong></p>
+
+      <div class="controls compare-controls">
+        <label>Left <select id="oro-left" aria-label="Left image date"></select></label>
+        <label>Right <select id="oro-right" aria-label="Right image date"></select></label>
+        <button id="oro-reset" class="ghost">Reset to Sept 2021 vs June 2023</button>
+      </div>
+
+      <div id="oro-compare" class="compare" tabindex="0"
+           aria-label="Image comparison slider. Use left and right arrow keys to move the divider.">
+        <img id="oro-img-left" alt="">
+        <div class="compare-right"><img id="oro-img-right" alt=""></div>
+        <div class="compare-handle"><span>⟷</span></div>
+        <div class="compare-label left" id="oro-label-left"></div>
+        <div class="compare-label right" id="oro-label-right"></div>
+        <p class="chart-msg compare-msg" hidden>Lake Oroville images not found. Run the extra notebook cell and copy
+          <code>website_images/oroville_*.jpg</code> into <code>images/</code>.</p>
+      </div>
+      <p class="note">MODIS Terra/Aqua corrected reflectance (true color), 250 m resolution. Snow % is the peak share of the
+        Sierra Nevada covered by snow during the winter before each image, from the chart above.</p>
     </section>
 
     <section id="boom-bust" class="planned">
@@ -82,5 +102,6 @@
 
   <div id="tooltip" class="tooltip" hidden></div>
   <script src="main.js"></script>
+  <script src="downstream.js"></script>
 </body>
 </html>
