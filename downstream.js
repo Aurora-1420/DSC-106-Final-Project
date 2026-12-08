@@ -1,14 +1,13 @@
 // Level 5: drag-to-compare Lake Oroville satellite images, labeled with that water year's spring snow.
 
 (() => {
-  const DATES = [
-    ["2015-09-01", "Sept 2015"],
+    const DATES = [
     ["2021-09-01", "Sept 2021"],
     ["2022-09-01", "Sept 2022"],
     ["2023-06-01", "June 2023"],
     ["2024-06-01", "June 2024"]
   ];
-  const DEFAULT_PAIR = ["2022-09-01", "2023-06-01"];
+  const DEFAULT_PAIR = ["2022-09-01", "2024-06-01"];
   const labelOf = new Map(DATES);
   const box = d3.select("#oro-compare");
   const slider = makeCompare(box.node());
