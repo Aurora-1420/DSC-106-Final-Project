@@ -4,104 +4,227 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Golden State Turned White</title>
+  <meta name="description" content="An explorable explanation of Sierra Nevada snow cover, 2013 to 2024, from NASA MODIS images.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
-<body>
-  <header class="hero">
-    <p class="kicker">DSC 106 Final Project · Prototype</p>
-    <h1>The Golden State Turned White</h1>
-    <p class="subtitle">The Rise and Vanishing of California’s Frozen Reservoir</p>
-    <p class="team">Team: Aurora Cong, Pali Jain, Kitty Ming, Trang Kieu</p>
+<body data-scene="open">
+  <div class="sky" aria-hidden="true">
+    <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path class="ridge ridge-back" d="M0 210 L120 150 L210 190 L330 110 L430 170 L560 90 L690 160 L800 120 L930 180 L1060 100 L1180 160 L1300 130 L1440 170 L1440 320 L0 320 Z"/>
+      <path class="ridge ridge-front" d="M0 260 L150 200 L260 240 L400 180 L520 230 L640 170 L780 240 L900 200 L1040 250 L1170 190 L1310 240 L1440 210 L1440 320 L0 320 Z"/>
+    </svg>
+  </div>
+
+  <nav class="level-nav" aria-label="Sections">
+    <ol>
+      <li><a href="#open" data-target="open"><span class="dot"></span><span class="nav-label">Start</span></a></li>
+      <li><a href="#primer" data-target="primer"><span class="dot"></span><span class="nav-label">1 · Read a winter</span></a></li>
+      <li><a href="#game" data-target="game"><span class="dot"></span><span class="nav-label">2 · Call the spring</span></a></li>
+      <li><a href="#board" data-target="board"><span class="dot"></span><span class="nav-label">3 · All twelve</span></a></li>
+      <li><a href="#tape" data-target="tape"><span class="dot"></span><span class="nav-label">4 · Snow tape</span></a></li>
+      <li><a href="#downstream" data-target="downstream"><span class="dot"></span><span class="nav-label">5 · Downstream</span></a></li>
+      <li><a href="#takeaway" data-target="takeaway"><span class="dot"></span><span class="nav-label">Takeaway</span></a></li>
+    </ol>
+  </nav>
+
+  <header id="open" class="scene hero" data-scene="open">
+    <div class="hero-text">
+      <p class="kicker">DSC 106 Final Project · UC San Diego</p>
+      <h1>The Golden State<br>Turned White</h1>
+      <p class="subtitle">The rise and vanishing of California's frozen reservoir</p>
+      <p class="lede">On April 1, 2015, <b class="ink-2015" id="hook-value-2015">13%</b> of the Sierra Nevada was covered in snow.
+        On April 1, 2023, it was <b class="ink-2023" id="hook-value-2023">64%</b>. Drag across the map to see both.</p>
+      <p class="lede">Most of California's water starts as snow in these mountains. So what matters more: how much snow piles up, or how long it stays?</p>
+      <a class="start-button" href="#primer">Start <span aria-hidden="true">↓</span></a>
+      <p class="team">Aurora Cong, Pali Jain, Kitty Ming, Trang Kieu</p>
+    </div>
+
+    <figure class="hero-figure">
+      <div id="hook-compare" class="compare hook-compare" tabindex="0" role="slider"
+           aria-label="Compare snow cover on April 1, 2015 and April 1, 2023. Use the left and right arrow keys to move the divider."
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="compare-base" src="images/hook_2015.png" alt="MODIS snow cover over the Sierra Nevada on April 1, 2015, with only a thin strip of snow along the crest">
+        <div class="compare-top"><img src="images/hook_2023.png" alt="MODIS snow cover over the Sierra Nevada on April 1, 2023, with most of the range white"></div>
+        <div class="compare-handle"><span aria-hidden="true">⟷</span></div>
+        <div class="compare-tag left"><i class="swatch swatch-2015"></i><b>April 1, 2015</b><span id="hook-tag-2015">13% snow-covered</span></div>
+        <div class="compare-tag right"><i class="swatch swatch-2023"></i><b>April 1, 2023</b><span id="hook-tag-2023">64% snow-covered</span></div>
+        <p class="compare-hint" aria-hidden="true">Drag me</p>
+      </div>
+      <figcaption>NASA MODIS Terra snow cover, 4-day composite. White is snow, gray is cloud, and the dashed line marks our Sierra study area.</figcaption>
+    </figure>
   </header>
 
   <main>
-    <!-- 1. HOOK -->
-    <section id="hook">
-      <h2>Same mountains, eight years apart</h2>
-      <p>On April 1, 2015, California's governor stood in a dry meadow in the Sierra Nevada that should have been buried in snow.
-        Eight years later, the same mountains held one of the deepest snowpacks on record. How can one place swing that far?</p>
-      <figure id="hook-figure">
-        <img src="images/1_hook_2015_vs_2023.png" alt="MODIS snow cover maps of the Sierra Nevada on April 1, 2015 and April 1, 2023"
-             onerror="this.closest('figure').classList.add('missing')">
-        <figcaption>MODIS Terra snow cover, April 1, 2015 vs April 1, 2023. White = snow.</figcaption>
-      </figure>
-    </section>
-
-    <!-- 2. MAIN INTERACTIVE -->
-    <section id="winters">
-      <h2>Every winter, one line</h2>
-      <p>Each line traces one winter: how much of the Sierra Nevada was covered in snow from November to July.
-        Snow arrives, peaks, and melts every year, but how high it climbs and how long it lasts changes a lot.
-        <strong>Click years below to compare them, and hover over the chart to read exact values.</strong></p>
-
-      <div class="controls">
-        <div id="year-chips" class="chips" role="group" aria-label="Choose winters to highlight"></div>
-        <button id="reset-btn" class="ghost">Reset to 2015 vs 2023</button>
+    <section id="primer" class="scene" data-scene="primer">
+      <div class="scene-head reveal">
+        <p class="level">Level 1</p>
+        <h2>How to read a winter</h2>
+        <p>Each line is one winter, measured twice a month from November to July. Higher means more of the Sierra Nevada is white.
+          Press play to watch the winter of 2023.</p>
       </div>
-      <div id="chart" class="chart"></div>
-      <p class="note">Water year = October through September (the 2023 water year runs Oct 2022 – Sep 2023).
-        Snow % is computed from MODIS daily snow cover images, combined over 4 days to see past clouds.</p>
+      <div class="panel reveal">
+        <div class="player">
+          <button id="primer-play" class="play-button" type="button" aria-label="Play the 2023 winter">
+            <span class="play-icon" aria-hidden="true"></span><span class="play-text">Play</span>
+          </button>
+          <label class="scrub">
+            <span class="visually-hidden">Move through the 2023 winter</span>
+            <input id="primer-scrub" type="range" min="24" max="292" step="1" value="24">
+          </label>
+          <output id="primer-readout" class="readout" aria-live="polite">Nov 1: 49%</output>
+        </div>
+        <div id="primer-chart" class="chart"></div>
+        <ul class="legend-row">
+          <li><i class="legend-line" style="--c: var(--c-2023)"></i>2023 winter</li>
+          <li><i class="legend-band"></i>Spring, April to June</li>
+          <li><i class="legend-dash"></i>Spring average across all 12 winters</li>
+        </ul>
+      </div>
+      <p class="aside reveal">We turn each spring into one number: the average of its six measurements from April 1 to June 15.
+        That number is what you'll be guessing next.</p>
     </section>
 
-    <!-- 3. PLANNED SECTIONS -->
-    <section id="downstream">
-      <h2>Downstream: where the snow goes</h2>
-      <p>Snow doesn't stay in the mountains. As it melts each spring, it runs into rivers and fills reservoirs like
-        Lake Oroville, California's second-largest. When the snowpack is small, the lake shrinks; when it's huge, the
-        lake fills back up. <strong>Pick two dates and drag the slider to compare the lake from space.</strong></p>
+    <section id="game" class="scene" data-scene="game">
+      <div class="scene-head reveal">
+        <p class="level">Level 2</p>
+        <h2>Call the spring</h2>
+        <p>You'll see a winter up to mid-March. Guess how much snow will be left in spring, then watch what really happened. Three rounds.</p>
+      </div>
+      <div class="panel game-panel reveal">
+        <div class="round-bar">
+          <ol id="round-tabs" class="round-tabs" aria-label="Rounds"></ol>
+          <div id="scoreboard" class="scoreboard" aria-live="polite"></div>
+        </div>
+        <p id="round-prompt" class="round-prompt"></p>
+        <div id="game-chart" class="chart game-chart"></div>
+        <div id="game-controls" class="game-controls"></div>
+        <div id="round-result" class="round-result" aria-live="polite"></div>
+      </div>
+    </section>
 
-      <div class="controls compare-controls">
-        <label>Left <select id="oro-left" aria-label="Left image date"></select></label>
-        <label>Right <select id="oro-right" aria-label="Right image date"></select></label>
-        <button id="oro-reset" class="ghost">Reset to Sept 2021 vs June 2023</button>
+    <section id="board" class="scene" data-scene="board">
+      <div class="scene-head reveal">
+        <p class="level">Level 3</p>
+        <h2>All twelve winters</h2>
+        <p>Each dot is one winter. Further right means a higher peak. Higher up means more snow left in spring.
+          Hover or tap a dot to see its whole season. Your guesses from Level 2 are marked as open circles.</p>
+      </div>
+      <div class="board-grid reveal">
+        <div class="panel">
+          <div id="board-chart" class="chart"></div>
+          <ul class="board-legend">
+            <li><i style="--c: var(--c-2015)"></i>2015</li>
+            <li><i style="--c: var(--c-2023)"></i>2023</li>
+            <li><i style="--c: var(--c-neutral)"></i>Other winters</li>
+            <li><i class="open"></i>Your guess</li>
+          </ul>
+        </div>
+        <div class="panel board-detail">
+          <h3 id="board-detail-title">2022</h3>
+          <p id="board-detail-text" class="detail-text"></p>
+          <div id="board-detail-chart" class="chart"></div>
+        </div>
+      </div>
+      <p id="board-caption" class="aside reveal"></p>
+    </section>
+
+    <section id="tape" class="scene" data-scene="tape">
+      <div class="scene-head reveal">
+        <p class="level">Level 4</p>
+        <h2>The snow tape</h2>
+        <p>Here is every measurement in our data, one row per winter. Brighter cells mean more of the Sierra is white.
+          Sort the rows by peak, then by spring, and watch how differently they line up.</p>
+      </div>
+      <div class="panel reveal">
+        <div class="tape-controls" role="group" aria-label="Order the rows">
+          <span class="control-label">Order by</span>
+          <button type="button" class="toggle" data-sort="year" aria-pressed="true">Year</button>
+          <button type="button" class="toggle" data-sort="peak" aria-pressed="false">Peak</button>
+          <button type="button" class="toggle" data-sort="spring" aria-pressed="false">Spring snow</button>
+        </div>
+        <div id="tape-chart" class="chart"></div>
+        <div id="tape-legend" class="tape-legend"></div>
+      </div>
+      <p class="aside reveal">A single cell that breaks the pattern, like April 1, 2019, may be leftover cloud rather than a real change in snow.</p>
+    </section>
+
+    <section id="downstream" class="scene" data-scene="downstream">
+      <div class="scene-head reveal">
+        <p class="level">Level 5</p>
+        <h2>Where the snow goes</h2>
+        <p>Spring melt runs into rivers and reservoirs like Lake Oroville, California's second-largest.
+          Pick two dates and drag across the image to compare the lake from space.</p>
+      </div>
+      <div class="panel reveal">
+        <div class="compare-controls">
+          <label>Left <select id="oro-left"></select></label>
+          <label>Right <select id="oro-right"></select></label>
+          <button id="oro-reset" class="text-button" type="button">Reset</button>
+        </div>
+        <div id="oro-compare" class="compare oro-compare" tabindex="0" role="slider"
+             aria-label="Compare two satellite images of Lake Oroville. Use the left and right arrow keys to move the divider."
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img id="oro-img-left" class="compare-base" alt="">
+          <div class="compare-top"><img id="oro-img-right" alt=""></div>
+          <div class="compare-handle"><span aria-hidden="true">⟷</span></div>
+          <div class="compare-tag left" id="oro-label-left"></div>
+          <div class="compare-tag right" id="oro-label-right"></div>
+          <p class="compare-missing" hidden>Lake Oroville images not found. Run get_oroville_images.py and put the images in the images/ folder.</p>
+        </div>
+        <p class="note">NASA MODIS true color, 250 m pixels. Spring snow is that water year's April to June average from our data.
+          The lake is the dark, branching shape near the center.</p>
+      </div>
+    </section>
+
+    <section id="takeaway" class="scene" data-scene="takeaway">
+      <div class="scene-head reveal">
+        <p class="level">The takeaway</p>
+        <h2>Watch the spring, not the peak.</h2>
+      </div>
+      <div class="stat-row reveal">
+        <div class="stat"><b id="stat-peak">59 to 91%</b><span>where every winter's peak landed</span></div>
+        <div class="stat"><b id="stat-spring">8 to 43%</b><span>how much snow was left in spring</span></div>
+        <div class="stat"><b id="stat-average">24%</b><span>the average spring across 12 winters</span></div>
+      </div>
+      <p class="closing reveal">The mountains turned white every winter we measured. What changed from year to year was how long the white lasted.
+        Snow that survives into spring keeps melting into rivers and reservoirs through the dry months.
+        Twelve years can't tell us whether this is getting better or worse, but they do show how far apart two winters can be.</p>
+
+      <div class="video-block reveal">
+        <h3>Our demo</h3>
+        <div id="video-frame" class="video-frame" data-youtube-id=""></div>
       </div>
 
-      <div id="oro-compare" class="compare" tabindex="0"
-           aria-label="Image comparison slider. Use left and right arrow keys to move the divider.">
-        <img id="oro-img-left" alt="">
-        <div class="compare-right"><img id="oro-img-right" alt=""></div>
-        <div class="compare-handle"><span>⟷</span></div>
-        <div class="compare-label left" id="oro-label-left"></div>
-        <div class="compare-label right" id="oro-label-right"></div>
-        <p class="chart-msg compare-msg" hidden>Lake Oroville images not found. Run the extra notebook cell and copy
-          <code>website_images/oroville_*.jpg</code> into <code>images/</code>.</p>
-      </div>
-      <p class="note">MODIS Terra/Aqua corrected reflectance (true color), 250 m resolution. Snow % is the peak share of the
-        Sierra Nevada covered by snow during the winter before each image, from the chart above.</p>
-    </section>
-
-    <section id="boom-bust" class="planned">
-      <h2>Boom and bust <span class="tag">coming soon</span></h2>
-      <p>Peak snow cover for every winter since 2013, plus a winter playback slider that animates snow building and
-        melting across the map.</p>
-    </section>
-
-    <section id="takeaway" class="planned">
-      <h2>So what? <span class="tag">coming soon</span></h2>
-      <p>California's water future depends less on the "average" year and more on the growing gap between extremes.</p>
-    </section>
-
-    <!-- 4. PROTOTYPE WRITEUP (required by the rubric) -->
-    <section id="writeup">
-      <h2>Prototype writeup</h2>
-
-      <h3>Current Progress:</h3>
-      <p>We chose the NASA MODIS dataset and focused our project on the Sierra Nevada snowpack. We used the difference between the 2015 drought and the 2023 record snow year as our hook. We wrote a Python pipeline that downloads daily MODIS snow cover images from NASA’s GIBS API, combines four days at a time to see past clouds, and converts pixel colors back into snow or no snow using NASA’s published colormap. From those images, we calculated the percent of the Sierra Nevada covered by snow twice a month for every winter from 2013 to 2024. We also planned out the structure of our page from the opening hook to our final takeaway. For our first D3 interactive visualization, we made a line chart where each winter is one line and readers can click years to compare them, and hovering above it shows the exact snow cover values.
-</p>
-
-      <h3>Predicted Challenges:</h3>
-      <p>We think that the most challenging part of this project will be making the interactive winter playback map part. When readers get to this part of the article, they will be able to drag a slider and see snow build up and then melt across the Sierra during one winter. Every point on the slider is a different satellite image, so we’ll have to keep the page running pretty fast while we load lots of images. Also, to not cause confusion, we’ll probably have to explain that the image pixels are what give us the snow percentages (and that they aren’t direct measurements). We’ll also have to connect the story we found with the snow changes to the impact on the reservoirs and the downstream vegetation while still sticking to the point. And finally, we need to play around with different visualizations so that we can find the visualization through which readers can best understand our goal of showing the drier and wetter years (and better than static visualizations could show).
-</p>
+      <details class="methods reveal">
+        <summary>How we made this</summary>
+        <p>We downloaded NASA MODIS Terra daily snow cover images from the GIBS API for the 1st and 15th of each month, November to July,
+          for water years 2013 to 2024. A water year runs October to September, so the 2023 water year is October 2022 to September 2023.
+          We combined 4 days of images to see past clouds and sorted every pixel in our Sierra study area into snow or no snow.
+          The percentages measure how much ground is white, not how deep the snow is.</p>
+        <p>Spring snow is the average of the six measurements from April 1 to June 15. Peak is the highest single measurement in a winter.</p>
+      </details>
     </section>
   </main>
 
   <footer>
-    <p>Data: NASA MODIS (Terra) via Worldview / GIBS. Built with D3.js for DSC 106 at UC San Diego.</p>
+    <p>Data: NASA MODIS Terra and Aqua via Worldview and GIBS. Built with D3.js for DSC 106 at UC San Diego.</p>
+    <p>Aurora Cong, Pali Jain, Kitty Ming, Trang Kieu</p>
   </footer>
 
   <div id="tooltip" class="tooltip" hidden></div>
-  <script src="main.js"></script>
+
+  <script src="common.js"></script>
+  <script src="compare.js"></script>
+  <script src="hook.js"></script>
+  <script src="primer.js"></script>
+  <script src="game.js"></script>
+  <script src="board.js"></script>
+  <script src="tape.js"></script>
   <script src="downstream.js"></script>
+  <script src="scenes.js"></script>
 </body>
 </html>
